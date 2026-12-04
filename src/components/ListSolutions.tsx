@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import type { ReactElement } from "react";
 import type { SolutionInfo } from "../types/ipc";
 
 type SortField = "displayName" | "uniqueName" | "publisherName" | "version";
@@ -70,7 +71,7 @@ export function ListSolutions({
   onToggle,
   onSelectAll,
   onClear
-}: ListSolutionsProps): JSX.Element {
+}: ListSolutionsProps): ReactElement {
   const [search, setSearch] = useState("");
   const [publisher, setPublisher] = useState("all");
   const [selection, setSelection] = useState<SelectionFilter>("all");

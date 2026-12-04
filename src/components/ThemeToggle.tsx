@@ -1,6 +1,7 @@
+import type { ReactElement } from "react";
 import { useTheme } from "../contexts/ThemeContext";
 
-export function ThemeToggle(): JSX.Element {
+export function ThemeToggle(): ReactElement {
   const { theme, toggleTheme } = useTheme();
 
   return (

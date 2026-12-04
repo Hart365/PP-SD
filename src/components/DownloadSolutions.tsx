@@ -1,3 +1,4 @@
+import type { ReactElement } from "react";
 import type { ExportMode } from "../types/ipc";
 
 interface DownloadSolutionsProps {
@@ -18,7 +19,7 @@ export function DownloadSolutions({
   selectedCount,
   onExportModeChange,
   onDownload
-}: DownloadSolutionsProps): JSX.Element {
+}: DownloadSolutionsProps): ReactElement {
   return (
     <section className="card" aria-label="Download actions">
       <h2><span className="step-number">4</span> Download</h2>

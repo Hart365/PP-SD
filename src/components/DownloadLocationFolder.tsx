@@ -1,3 +1,5 @@
+import type { ReactElement } from "react";
+
 interface DownloadLocationFolderProps {
   folderPath: string;
   disabled: boolean;
@@ -8,7 +10,7 @@ export function DownloadLocationFolder({
   folderPath,
   disabled,
   onPickFolder
-}: DownloadLocationFolderProps): JSX.Element {
+}: DownloadLocationFolderProps): ReactElement {
   return (
     <section className="card" aria-label="Download folder">
       <h2>Save to</h2>

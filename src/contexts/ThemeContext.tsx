@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import type { ReactElement, ReactNode } from "react";
 
 type ThemeMode = "light" | "dark";
 
@@ -15,7 +16,7 @@ function getInitialTheme(): ThemeMode {
   return stored === "dark" ? "dark" : "light";
 }
 
-export function ThemeProvider({ children }: { children: React.ReactNode }): JSX.Element {
+export function ThemeProvider({ children }: { children: ReactNode }): ReactElement {
   const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
 
   useEffect(() => {

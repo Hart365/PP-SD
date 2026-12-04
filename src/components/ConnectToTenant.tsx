@@ -1,3 +1,5 @@
+import type { ReactElement } from "react";
+
 interface ConnectToTenantProps {
   tenantId: string;
   tenantLabel: string;
@@ -14,7 +16,7 @@ export function ConnectToTenant({
   disabled,
   isSigningIn,
   onConnect
-}: ConnectToTenantProps): JSX.Element {
+}: ConnectToTenantProps): ReactElement {
   return (
     <section className="card" aria-label="Connect to tenant">
       <h2><span className="step-number">1</span> Microsoft tenant</h2>

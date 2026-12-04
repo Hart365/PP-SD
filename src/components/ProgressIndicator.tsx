@@ -1,3 +1,4 @@
+import type { ReactElement } from "react";
 import type { DownloadProgress } from "../types/ipc";
 
 interface ProgressIndicatorProps {
@@ -6,7 +7,7 @@ interface ProgressIndicatorProps {
   isDownloading: boolean;
 }
 
-export function ProgressIndicator({ entries, total, isDownloading }: ProgressIndicatorProps): JSX.Element {
+export function ProgressIndicator({ entries, total, isDownloading }: ProgressIndicatorProps): ReactElement {
   const latest = new Map<string, DownloadProgress>();
   for (const entry of entries) {
     latest.set(`${entry.solutionName}__${entry.flavorLabel || "Unmanaged"}`, entry);

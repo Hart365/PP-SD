@@ -1,3 +1,4 @@
+import type { ReactElement } from "react";
 import type { EnvironmentInfo } from "../types/ipc";
 
 interface ListEnvironmentsProps {
@@ -16,7 +17,7 @@ export function ListEnvironments({
   isConnecting,
   onSelect,
   onConnect
-}: ListEnvironmentsProps): JSX.Element {
+}: ListEnvironmentsProps): ReactElement {
   return (
     <section className="card" aria-label="Dataverse environment selection">
       <h2><span className="step-number">2</span> Environment</h2>

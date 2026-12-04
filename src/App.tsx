@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import type { ReactElement } from "react";
 import { ConnectToTenant } from "./components/ConnectToTenant";
 import { ListEnvironments } from "./components/ListEnvironments";
 import { ListSolutions } from "./components/ListSolutions";
@@ -32,7 +33,7 @@ function getErrorMessage(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
 
-export default function App(): JSX.Element {
+export default function App(): ReactElement {
   const [appState, setAppState] = useState<AppState>("idle");
   const [activeAction, setActiveAction] = useState<ActiveAction>(null);
   const [tenantInfo, setTenantInfo] = useState<TenantSessionInfo>({

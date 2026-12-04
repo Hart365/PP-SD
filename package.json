@@ -1,6 +1,6 @@
 {
   "name": "pp-sd",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Power Platform Solution Downloader desktop app",
   "main": "electron/main.cjs",
   "type": "commonjs",
@@ -26,28 +26,28 @@
     "electron"
   ],
   "dependencies": {
-    "@azure/msal-node": "^5.1.4",
-    "fast-xml-parser": "^5.7.1",
-    "jszip": "^3.10.1",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "@azure/msal-node": "^7.2.4",
+    "fast-xml-parser": "^5.12.1",
+    "jszip": "^3.10.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@types/node": "^25.6.0",
-    "@types/react": "^18.3.22",
-    "@types/react-dom": "^18.3.7",
-    "@typescript-eslint/eslint-plugin": "^8.59.0",
-    "@typescript-eslint/parser": "^8.59.0",
-    "@vitejs/plugin-react": "^5.0.4",
-    "concurrently": "^9.2.1",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@typescript-eslint/eslint-plugin": "^8.74.0",
+    "@typescript-eslint/parser": "^8.74.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
     "cross-env": "^10.1.0",
-    "electron": "^32.3.3",
-    "electron-builder": "^26.8.1",
-    "eslint": "^10.2.1",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.1",
+    "eslint": "^10.16.0",
     "eslint-plugin-react-hooks": "^7.1.1",
-    "typescript": "^5.6.3",
-    "vite": "^6.4.2",
-    "wait-on": "^9.0.5"
+    "typescript": "^6.0.3",
+    "vite": "^8.4.1",
+    "wait-on": "^9.5.1"
   },
   "build": {
     "appId": "com.ppsd.desktop",
@@ -68,7 +68,7 @@
     "asar": true,
     "win": {
       "icon": "build/icon-source.png",
-      "signAndEditExecutable": false,
+      "signExecutable": false,
       "target": [
         {
           "target": "portable",
@@ -105,5 +105,18 @@
     "portable": {
       "artifactName": "PP-SD-${version}-${arch}-portable.${ext}"
     }
+  },
+  "engines": {
+    "node": ">=26.14.0"
+  },
+  "packageManager": "npm@12.2.3",
+  "allowScripts": {
+    "electron": true,
+    "electron-winstaller@5.4.0": true,
+    "esbuild": true
+  },
+  "overrides": {
+    "tar": "8.1.2",
+    "minimatch": "11.0.10"
   }
 }
