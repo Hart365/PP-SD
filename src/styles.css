@@ -1,0 +1,495 @@
+:root {
+  --font-ui: "Aptos", "Segoe UI Variable", "Trebuchet MS", sans-serif;
+  --bg: #eef3f8;
+  --bg-alt: #ffffff;
+  --ink: #0f2438;
+  --muted: #4a6079;
+  --accent: #0a6fbf;
+  --accent-ink: #ffffff;
+  --danger: #ad1a1a;
+  --surface-shadow: 0 2px 6px rgba(8, 24, 48, 0.04);
+  --border: #c8d5e6;
+  --track: #d8e4f2;
+  --fill: #0a6fbf;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0b1119;
+  --bg-alt: #121b28;
+  --ink: #eaf2ff;
+  --muted: #abc0d9;
+  --accent: #4db4ff;
+  --accent-ink: #0b1119;
+  --danger: #ff9f9f;
+  --surface-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  --border: #2f415a;
+  --track: #223348;
+  --fill: #4db4ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-ui);
+  color: var(--ink);
+  background: var(--bg);
+  font-size: 0.9rem;
+  min-height: 100vh;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.app-shell {
+  max-width: 1280px;
+  margin: 1rem auto;
+  padding: 0 1rem 2rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  animation: fade-up 320ms ease;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero.card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-direction: row;
+}
+
+.hero p {
+  margin: 0;
+}
+
+.app-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.app-icon {
+  display: block;
+  flex: 0 0 auto;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 12px;
+}
+
+h1 {
+  font-size: 1.4rem;
+  letter-spacing: -0.04em;
+}
+
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+}
+
+.workflow-steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0;
+}
+
+.workflow-steps li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.65rem;
+  color: var(--muted);
+}
+
+.workflow-steps .step-current {
+  background: var(--bg-alt);
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: var(--track);
+  color: var(--ink);
+  font-size: 0.8rem;
+}
+
+.step-current .step-number,
+.step-complete .step-number {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.step-status {
+  margin-left: auto;
+  font-size: 0.75rem;
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+a {
+  color: var(--accent);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+.table-wrap:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.solution-filters {
+  display: grid;
+  grid-template-columns:
+    minmax(12rem, 2fr)
+    repeat(3, minmax(8rem, 1fr))
+    minmax(7rem, auto);
+  gap: 0.75rem;
+}
+
+.sort-direction {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.field-label,
+label,
+.subtle {
+  color: var(--muted);
+}
+
+.sort-direction button {
+  width: 100%;
+  margin-top: 0.25rem;
+}
+
+.connection-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.download-controls {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.download-controls > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.empty-state {
+  padding: 1rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+.current-export {
+  margin: 0.25rem 0;
+}
+
+.current-export .hint {
+  display: block;
+  margin-top: 0.25rem;
+}
+
+.error-banner {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--danger);
+  border-radius: 8px;
+}
+
+.status-details {
+  display: block;
+}
+
+summary {
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.spinner {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid var(--track);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 900ms linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.card {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  box-shadow: var(--surface-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+h1,
+h2 {
+  margin: 0;
+}
+
+input,
+select {
+  width: 100%;
+  margin-top: 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.45rem 0.65rem;
+  background: color-mix(in srgb, var(--bg-alt) 85%, transparent);
+  color: var(--ink);
+}
+
+input:read-only {
+  background: color-mix(in srgb, var(--bg-alt) 88%, var(--bg) 12%);
+}
+
+button {
+  margin-top: 0;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 0.85rem;
+  white-space: nowrap;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ghost-button {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--border);
+  margin-top: 0;
+}
+
+.section-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.section-actions {
+  margin-top: auto;
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 0.45rem;
+}
+
+.inline-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.status-log {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+  display: grid;
+  gap: 0.65rem;
+  max-height: 260px;
+  overflow: auto;
+}
+
+.table-wrap {
+  overflow: auto;
+  max-height: 320px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.data-grid {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 760px;
+}
+
+.data-grid th,
+.data-grid td {
+  text-align: left;
+  padding: 0.45rem 0.65rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.data-grid th {
+  background: color-mix(in srgb, var(--bg-alt) 86%, var(--bg) 14%);
+  font-size: 0.9rem;
+  color: var(--muted);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.data-grid tbody tr:hover {
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg-alt) 92%);
+}
+
+.data-grid .selected-row {
+  background: color-mix(in srgb, var(--accent) 10%, var(--bg-alt));
+}
+
+.data-grid input[type="checkbox"] {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.mono-cell {
+  font-family: "Cascadia Mono", "Consolas", monospace;
+  font-size: 0.9rem;
+}
+
+.progress-overall-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.progress-track {
+  width: 100%;
+  height: 0.65rem;
+  border-radius: 999px;
+  background: var(--track);
+  overflow: hidden;
+}
+
+.progress-fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--fill), color-mix(in srgb, var(--fill) 72%, white 28%));
+  transition: width 250ms ease;
+}
+
+.progress-track.is-active {
+  background-image: repeating-linear-gradient(110deg, transparent 0 12px, color-mix(in srgb, var(--fill) 15%, transparent) 12px 24px);
+  background-size: 52px 100%;
+  animation: progress-activity 1200ms linear infinite;
+}
+
+@keyframes progress-activity {
+  to { background-position: 52px 0; }
+}
+
+.progress-value {
+  min-width: 3rem;
+  text-align: right;
+}
+
+.checkbox-row {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+}
+
+.checkbox-row input {
+  width: auto;
+  margin-top: 0.12rem;
+}
+
+.error {
+  color: var(--danger);
+  margin: 0.45rem 0 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 760px) {
+  .grid,
+  .solution-filters,
+  .connection-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .workflow-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .section-row {
+    flex-wrap: wrap;
+  }
+
+  .hero.card {
+    flex-direction: row;
+  }
+
+  .app-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

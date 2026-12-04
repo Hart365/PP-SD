@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+*.log
+*.exe
+*.blockmap
+.playwright-mcp/
+release_latest/
+release_latest_portable/
+release_latest_installer/
+release_*/

@@ -1,0 +1,109 @@
+{
+  "name": "pp-sd",
+  "version": "1.0.0",
+  "description": "Power Platform Solution Downloader desktop app",
+  "main": "electron/main.cjs",
+  "type": "commonjs",
+  "author": "Mike Hartley",
+  "license": "ISC",
+  "scripts": {
+    "desktop:dev": "concurrently -n renderer,electron \"vite\" \"wait-on tcp:5173 && cross-env VITE_DEV_SERVER_URL=http://localhost:5173 electron .\"",
+    "renderer:build": "vite build",
+    "build": "npm run typecheck && vite build",
+    "desktop:build": "electron-builder --win portable --publish never --config.directories.output=release_latest_portable --config.win.artifactName=PP-SD-${version}-${arch}-portable.${ext}",
+    "desktop:build:installer": "electron-builder --win nsis --publish never --config.directories.output=release_latest_installer --config.win.artifactName=PP-SD-${version}-${arch}-installer.${ext}",
+    "desktop:build:latest": "npm run build && npm run desktop:build && npm run desktop:build:installer && node scripts/postbuild-latest.cjs && npm run desktop:stamp",
+    "desktop:stamp": "node scripts/stamp-build.cjs",
+    "check:contrast": "node scripts/check-contrast.cjs",
+    "lint": "eslint .",
+    "test": "node --test tests/*.test.cjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "power-platform",
+    "dataverse",
+    "solution",
+    "electron"
+  ],
+  "dependencies": {
+    "@azure/msal-node": "^5.1.4",
+    "fast-xml-parser": "^5.7.1",
+    "jszip": "^3.10.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.0",
+    "@types/react": "^18.3.22",
+    "@types/react-dom": "^18.3.7",
+    "@typescript-eslint/eslint-plugin": "^8.59.0",
+    "@typescript-eslint/parser": "^8.59.0",
+    "@vitejs/plugin-react": "^5.0.4",
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.1.0",
+    "electron": "^32.3.3",
+    "electron-builder": "^26.8.1",
+    "eslint": "^10.2.1",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "typescript": "^5.6.3",
+    "vite": "^6.4.2",
+    "wait-on": "^9.0.5"
+  },
+  "build": {
+    "appId": "com.ppsd.desktop",
+    "productName": "PP-SD",
+    "copyright": "Copyright (c) 2026 Hart of the Midlands",
+    "files": [
+      "dist/**",
+      "electron/**",
+      "package.json",
+      "node_modules/**"
+    ],
+    "extraMetadata": {
+      "main": "electron/main.cjs"
+    },
+    "directories": {
+      "output": "release_latest"
+    },
+    "asar": true,
+    "win": {
+      "icon": "build/icon-source.png",
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "PP-SD-${version}-${arch}-${ext}"
+    },
+    "linux": {
+      "icon": "build/icon-source.png",
+      "category": "Utility",
+      "target": [
+        "AppImage",
+        "tar.gz"
+      ],
+      "artifactName": "PP-SD-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "displayLanguageSelector": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "artifactName": "PP-SD-${version}-${arch}-installer.${ext}"
+    },
+    "portable": {
+      "artifactName": "PP-SD-${version}-${arch}-portable.${ext}"
+    }
+  }
+}

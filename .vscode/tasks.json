@@ -1,0 +1,51 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Build: Renderer",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"build"
+			],
+			"group": "build",
+			"problemMatcher": []
+		},
+		{
+			"label": "Run: Desktop (dev)",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"desktop:dev"
+			],
+			"group": "test",
+			"problemMatcher": []
+		},
+		{
+			"label": "Build: Portable EXE",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"desktop:build"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Build: NSIS Installer",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"desktop:build:installer"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		}
+	]
+}
