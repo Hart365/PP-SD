@@ -29,8 +29,11 @@ choose the file for your operating system and CPU architecture.
 ### Windows
 
 - **x64**: most Intel and AMD Windows PCs
-- **ia32**: older 32-bit Windows installations
 - **arm64**: Windows on Arm devices
+
+Electron no longer provides Windows 32-bit (ia32) runtimes from version 44
+onward, so PP-SD supports the current upstream Windows architectures: x64 and
+arm64.
 
 The installer adds PP-SD to the Start menu and can create a desktop shortcut.
 The portable executable runs without installation.
@@ -140,7 +143,7 @@ Publishing a GitHub release runs
 [`release-builds.yml`](.github/workflows/release-builds.yml). It validates the
 source and creates:
 
-- Windows x64, ia32, and arm64 portable executables and installers
+- Windows x64 and arm64 portable executables and installers
 - Linux x64 and arm64 AppImage and `.tar.gz` packages
 
 The workflow attaches the generated files directly to the release. Executables

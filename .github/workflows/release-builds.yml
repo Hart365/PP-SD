@@ -26,11 +26,6 @@ jobs:
             arch: x64
             platform: win
             targets: portable nsis
-          - display_name: Windows ia32
-            runner: windows-latest
-            arch: ia32
-            platform: win
-            targets: portable nsis
           - display_name: Windows arm64
             runner: windows-latest
             arch: arm64
